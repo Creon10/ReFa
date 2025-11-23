@@ -1,0 +1,1092 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2022.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+    span.s1 {font: 12.0px 'Apple Color Emoji'}
+    span.s2 {font: 12.0px 'Lucida Grande'}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="de"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;ReFa Lernapp – Web&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color-scheme: light;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f3f4f6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #111827;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #1f2937;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.75rem 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header h1 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header nav {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: none;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.4rem 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.3rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #374151;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn.primary {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #2563eb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn.outline {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn:disabled {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>opacity: 0.5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: default;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>main {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-width: 1100px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0 auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.layout {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: grid;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid-template-columns: minmax(0, 320px) minmax(0, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 800px) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.layout {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid-template-columns: minmax(0, 1fr);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card h2 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.3rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card p {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0.2rem 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #4b5563;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.module-list {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.module-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.5rem 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid transparent;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.module-item:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #eff6ff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #bfdbfe;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.module-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.module-subtitle {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #6b7280;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.15rem 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #374151;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lesson-list {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lesson-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.5rem 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lesson-item:hover {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #eff6ff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #bfdbfe;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lesson-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.lesson-desc {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #6b7280;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.section-title {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-weight: 600;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.muted {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #6b7280;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.flashcard {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #111827;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 160px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.flashcard small {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: block;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #9ca3af;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.4rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.flashcard-text {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.95rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>line-height: 1.4;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>white-space: pre-wrap;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.controls-row .btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex: 1;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.input-row {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.4rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>textarea, input[type="text"] {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.4rem 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #d1d5db;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-family: inherit;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>textarea {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>min-height: 60px;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.question-box {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answers-list {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.6rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.4rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answer-btn {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border: 1px solid #d1d5db;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.4rem 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.9rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>text-align: left;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answer-btn.correct {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #16a34a;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #dcfce7;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answer-btn.wrong {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-color: #dc2626;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #fee2e2;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.pill {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>display: inline-flex;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>gap: 0.3rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.15rem 0.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 999px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #e0f2fe;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #0f172a;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.exam-summary {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>background: #f9fafb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 1rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.exam-summary h3 {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 0.3rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.exam-summary p {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin: 0.2rem 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrong-list {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>margin-top: 0.8rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>max-height: 260px;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding-right: 0.25rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrong-item {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>padding: 0.4rem 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: 1px solid #e5e7eb;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.85rem;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.wrong-item:last-child {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>border-bottom: none;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.tag {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>font-size: 0.7rem;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>color: #6b7280;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;h1&gt;ReFa Lernapp – Web&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;nav&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn outline" onclick="showHome()"&gt;<span class="s1">🏠</span> Übersicht&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn primary" onclick="startExam()"&gt;<span class="s1">✅</span> IHK-Prüfung&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/nav&gt;</p>
+<p class="p1">&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;main&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="app"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;/main&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Datenmodell (Module, Lektionen, Karten, Fragen)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const modules = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: "m1",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title: "Berufs- &amp; Mandantenkunde",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>subtitle: "Rolle, Pflichten, Mandantenkontakt",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lessons: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m1_l1",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Rolle der ReFa in der Kanzlei",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Aufgaben, Stellung im Team, typische Tätigkeiten.",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Was ist die Hauptaufgabe einer Rechtsanwaltsfachangestellten?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Unterstützung des Rechtsanwalts bei organisatorischen, kaufmännischen und einfachen rechtlichen Tätigkeiten."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Was bedeutet Verschwiegenheitspflicht?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Die Pflicht, alle mandatsbezogenen Informationen geheim zu halten – auch nach Beendigung des Arbeitsverhältnisses."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Welche Aussage zur Verschwiegenheit ist richtig?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Sie gilt nur gegenüber Dritten außerhalb der Kanzlei.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Sie gilt nur für Anwälte, nicht fürs Personal.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Sie gilt für das gesamte Kanzleiteam – auch nach Ende des Arbeitsverhältnisses.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Sie gilt nur für Fälle mit hohem Streitwert."</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 2</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Was gehört typischerweise NICHT zu den Aufgaben einer ReFa?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Fristenkontrolle",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Schriftverkehr mit Gerichten",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Erstellung von Gebührenrechnungen",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Eigenständige Rechtsberatung"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 3</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m1_l2",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Mandantenkontakt &amp; Kommunikation",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Telefon, Empfang, Erstkontakt, Umgang mit Beschwerden.",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Ziel des ersten Mandantenkontakts?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Professioneller, vertrauensvoller Eindruck &amp; Erfassung der wichtigsten Daten."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Was ist bei Telefonnotizen wichtig?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Name, Datum, Anliegen, Aktenzeichen, Rückrufwunsch."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Wie reagierst du korrekt bei einem verärgerten Mandanten?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Unterbrechen &amp; zurechtweisen.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Ruhe bewahren, ausreden lassen, Verständnis zeigen.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Gespräch sofort beenden.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Eine Gegenbeschwerde einreichen."</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: "m2",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title: "Kostenrecht &amp; RVG",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>subtitle: "Gebühren, Gegenstandswert, Kostenerstattung",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lessons: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m2_l1",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Grundlagen des RVG",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Aufbau des RVG, Vergütungsvereinbarung, Gebühren.",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Was regelt das RVG?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Die gesetzlichen Gebühren der Rechtsanwälte."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Was ist der Gegenstandswert?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Der wirtschaftliche Wert der Angelegenheit."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Welche Aussage zum RVG ist richtig?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Es gilt nur für Zivilrecht.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Es regelt die gesetzlichen Anwaltsgebühren.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Es ist nur eine Empfehlung.",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Es gilt nur für Kanzleien über 10 Mitarbeitern."</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m2_l2",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Häufige Gebührenarten",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Geschäftsgebühr, Verfahrensgebühr, Terminsgebühr",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Wann entsteht eine Geschäftsgebühr?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Bei außergerichtlicher Tätigkeit."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>},</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Wann entsteht eine Verfahrensgebühr?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Bei Aufnahme des gerichtlichen Verfahrens."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Welche Gebührenkombination ist typisch?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Nur Geschäftsgebühr",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Nur Verfahrensgebühr",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Geschäftsgebühr, Verfahrensgebühr und Terminsgebühr",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Nur Terminsgebühr"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 2</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: "m3",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title: "Zivilprozess &amp; Mahnverfahren",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>subtitle: "Klage, Mahnverfahren, Vollstreckung",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lessons: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m3_l1",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Klageeinreichung",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Parteiangaben, Zuständigkeit, Formvorschriften.",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Welche Mindestangaben muss eine Klageschrift enthalten?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Parteien, Antrag, Sachverhalt, Beweismittel, Unterschrift."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Was ist zwingend notwendig für eine Klageschrift?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Kontodaten des Beklagten",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Ein bestimmter Antrag",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Private Telefonnummer",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Geburtsdatum des Anwalts"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m3_l2",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Mahnverfahren",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Ablauf: Mahnbescheid <span class="s2">→</span> Vollstreckung.",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Wann ist das Mahnverfahren sinnvoll?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Bei unstreitigen Geldforderungen."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Wer erlässt den Mahnbescheid?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Staatsanwaltschaft",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Mahngericht",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Landgericht",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Gerichtsvollzieher"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>},</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{</p>
+<p class="p1"><span class="Apple-converted-space">      </span>id: "m4",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>title: "Wirtschafts- &amp; Sozialkunde",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>subtitle: "Wirtschaft, Arbeitsrecht, Gesellschaft",</p>
+<p class="p1"><span class="Apple-converted-space">      </span>lessons: [</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m4_l1",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Grundlagen Wirtschaft",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Markt, Netto, Mindestlohn.",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Was ist ein Markt?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Zusammentreffen von Angebot und Nachfrage."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Der Mindestlohn ist:",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"eine Empfehlung",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"gesetzlich festgelegt",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"frei verhandelbar",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"nur für Praktikanten"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m4_l2",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Arbeitsrecht",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Kündigung &amp; Tarifvertrag.",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Was ist eine Kündigungsfrist?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Zeitraum zwischen Kündigung und Beendigungsdatum."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Wer schließt Tarifverträge ab?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Arbeitnehmer &amp; Arbeitgeber",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Gewerkschaften &amp; Arbeitgeberverbände",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Finanzamt &amp; Arbeitnehmer",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"IHK &amp; Gerichte"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>},</p>
+<p class="p1"><span class="Apple-converted-space">        </span>{</p>
+<p class="p1"><span class="Apple-converted-space">          </span>id: "m4_l3",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>title: "Politik",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>description: "Demokratie &amp; Gewaltenteilung.",</p>
+<p class="p1"><span class="Apple-converted-space">          </span>cards: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>front: "Was bedeutet Gewaltenteilung?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>back: "Legislative, Exekutive, Judikative."</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>],</p>
+<p class="p1"><span class="Apple-converted-space">          </span>questions: [</p>
+<p class="p1"><span class="Apple-converted-space">            </span>{</p>
+<p class="p1"><span class="Apple-converted-space">              </span>text: "Welche Gewalt ist für Rechtsprechung zuständig?",</p>
+<p class="p1"><span class="Apple-converted-space">              </span>answers: [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Legislative",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Judikative",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Exekutive",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"Monetative"</p>
+<p class="p1"><span class="Apple-converted-space">              </span>],</p>
+<p class="p1"><span class="Apple-converted-space">              </span>correctIndex: 1</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>]</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function getAllQuestions() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const result = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (const mod of modules) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>for (const les of mod.lessons) {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>for (const q of les.questions) {</p>
+<p class="p1"><span class="Apple-converted-space">          </span>result.push({ ...q, moduleTitle: mod.title, lessonTitle: les.title });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return result;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// State</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let currentModuleId = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let currentLessonId = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Flashcards</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let flashcardIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let flashcardShowBack = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let flashcardLesson = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let flashcardCards = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Quiz</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let quizLesson = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let quizIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let quizSelected = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let quizScore = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let quizFinished = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Exam</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let examQuestions = [];</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let examIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let examSelected = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let examScore = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let examFinished = false;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let examWrong = [];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Rendering Helpers</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const app = document.getElementById("app");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function showHome() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentModuleId = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentLessonId = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="layout"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;Module&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted"&gt;Wähle ein Modul, um mit dem Lernen zu beginnen.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="module-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${modules.map(m =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="module-item" onclick="selectModule('${m.id}')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="module-title"&gt;${m.title}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="module-subtitle"&gt;${m.subtitle}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;IHK-Prüfungssimulation&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Starte eine Prüfung mit zufälligen Fragen aus allen Modulen.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn primary" onclick="startExam()"&gt;<span class="s1">✅</span> Prüfung starten&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted" style="margin-top:0.5rem;font-size:0.8rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Aktuell sind ${getAllQuestions().length} Fragen hinterlegt.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function selectModule(id) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentModuleId = id;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mod = modules.find(m =&gt; m.id === id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentLessonId = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!mod) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="layout"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;${mod.title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted"&gt;${mod.subtitle}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="lesson-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${mod.lessons.map(les =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="lesson-item" onclick="selectLesson('${mod.id}','${les.id}')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lesson-title"&gt;${les.title}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lesson-desc"&gt;${les.description}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn outline" style="margin-top:0.6rem;" onclick="showHome()"&gt;<span class="s2">←</span> Zur Übersicht&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;Lektion wählen&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted"&gt;Wähle links eine Lektion, um Details, Lernkarten und Quiz zu sehen.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function selectLesson(moduleId, lessonId) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentModuleId = moduleId;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentLessonId = lessonId;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mod = modules.find(m =&gt; m.id === moduleId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!mod) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const les = mod.lessons.find(l =&gt; l.id === lessonId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!les) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="layout"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;${mod.title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted"&gt;${mod.subtitle}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="lesson-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${mod.lessons.map(l =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="lesson-item" onclick="selectLesson('${mod.id}','${l.id}')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lesson-title"&gt;${l.title}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="lesson-desc"&gt;${l.description}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>`).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn outline" style="margin-top:0.6rem;" onclick="showHome()"&gt;<span class="s2">←</span> Zur Übersicht&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;${les.title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;${les.description}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div style="margin-top:0.8rem;display:flex;flex-direction:column;gap:0.5rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn primary" onclick="startFlashcards('${moduleId}','${lessonId}')"&gt;<span class="s1">📚</span> Lernkarten&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn outline" onclick="startQuiz('${moduleId}','${lessonId}')"&gt;<span class="s1">❓</span> Quiz&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted" style="margin-top:0.8rem;font-size:0.8rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Karten: ${les.cards.length} · Fragen: ${les.questions.length}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Flashcards</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function loadCustomCardsForLesson(lessonId) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const key = "refa_flashcards_" + lessonId;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const raw = localStorage.getItem(key);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!raw) return [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const parsed = JSON.parse(raw);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (!Array.isArray(parsed)) return [];</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return parsed;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} catch {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function saveCustomCardsForLesson(lessonId, cards) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const key = "refa_flashcards_" + lessonId;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.setItem(key, JSON.stringify(cards));</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function startFlashcards(moduleId, lessonId) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mod = modules.find(m =&gt; m.id === moduleId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!mod) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const les = mod.lessons.find(l =&gt; l.id === lessonId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!les) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flashcardLesson = les;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const custom = loadCustomCardsForLesson(lessonId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flashcardCards = les.cards.concat(custom);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flashcardIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flashcardShowBack = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderFlashcardsView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderFlashcardsView() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mod = modules.find(m =&gt; m.lessons.includes(flashcardLesson));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const les = flashcardLesson;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!les) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const total = flashcardCards.length;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const currentCard = total &gt; 0 ? flashcardCards[flashcardIndex] : null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="layout"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;${mod ? mod.title : "Lernkarten"}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted"&gt;${les.title}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted" style="margin-top:0.5rem;font-size:0.8rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${total} Karten insgesamt (inkl. eigener Karten).</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn outline" style="margin-top:0.6rem;" onclick="selectLesson('${mod.id}','${les.id}')"&gt;<span class="s2">←</span> Zur Lektion&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section-title"&gt;Lernkarten&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>${</p>
+<p class="p1"><span class="Apple-converted-space">            </span>total === 0</p>
+<p class="p1"><span class="Apple-converted-space">              </span>? `&lt;p class="muted"&gt;Noch keine Karten vorhanden. Erstelle unten eigene Karten.&lt;/p&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">              </span>: `</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="muted" style="margin-bottom:0.25rem;font-size:0.8rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>Karte ${flashcardIndex + 1} von ${total}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="flashcard" onclick="toggleFlashcard()"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;small&gt;${flashcardShowBack ? "Rückseite" : "Vorderseite"}&lt;/small&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;div class="flashcard-text"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>${flashcardShowBack ? escapeHtml(currentCard.back) : escapeHtml(currentCard.front)}</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;div class="controls-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn outline" onclick="prevFlashcard()" ${flashcardIndex === 0 ? "disabled" : ""}&gt;<span class="s2">←</span> Zurück&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn outline" onclick="nextFlashcard()" ${flashcardIndex + 1 &gt;= total ? "disabled" : ""}&gt;Weiter <span class="s2">→</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">              </span>`</p>
+<p class="p1"><span class="Apple-converted-space">          </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;hr style="margin:1rem 0;border:none;border-top:1px solid #e5e7eb;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="section-title"&gt;Eigene Karte hinzufügen&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="input-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="newFront"&gt;Vorderseite&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="newFront" placeholder="z.B. Definition, Paragraph, Stichpunkte..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="input-row"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;label for="newBack"&gt;Rückseite&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;textarea id="newBack" placeholder="Antwort / Erklärung..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn primary" onclick="addCustomFlashcard()"&gt;<span class="s1">💾</span> Karte speichern&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted" style="margin-top:0.4rem;font-size:0.75rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Eigene Karten werden im Browser (localStorage) gespeichert und stehen beim nächsten Öffnen wieder zur Verfügung.</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function toggleFlashcard() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flashcardShowBack = !flashcardShowBack;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderFlashcardsView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function prevFlashcard() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (flashcardIndex &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flashcardIndex--;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flashcardShowBack = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFlashcardsView();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function nextFlashcard() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (flashcardIndex + 1 &lt; flashcardCards.length) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flashcardIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>flashcardShowBack = false;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderFlashcardsView();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function addCustomFlashcard() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const front = document.getElementById("newFront").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const back = document.getElementById("newBack").value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!front || !back) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert("Bitte Vorder- und Rückseite ausfüllen.");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const les = flashcardLesson;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const custom = loadCustomCardsForLesson(les.id);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>custom.push({ front, back });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveCustomCardsForLesson(les.id, custom);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>flashcardCards = les.cards.concat(custom);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flashcardIndex = flashcardCards.length - 1;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>flashcardShowBack = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("newFront").value = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById("newBack").value = "";</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderFlashcardsView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Quiz (pro Lektion)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function startQuiz(moduleId, lessonId) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mod = modules.find(m =&gt; m.id === moduleId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!mod) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const les = mod.lessons.find(l =&gt; l.id === lessonId);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!les) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>quizLesson = les;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>quizIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>quizSelected = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>quizScore = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>quizFinished = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderQuizView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderQuizView() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const mod = modules.find(m =&gt; m.lessons.includes(quizLesson));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const les = quizLesson;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!les) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (les.questions.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;Quiz&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p class="muted"&gt;Für diese Lektion sind noch keine Fragen hinterlegt.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn outline" onclick="selectLesson('${mod.id}','${les.id}')"&gt;<span class="s2">←</span> Zur Lektion&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (quizFinished) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;Quiz – Auswertung&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;Du hast ${quizScore} von ${les.questions.length} Fragen richtig beantwortet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn primary" onclick="startQuiz('${mod.id}','${les.id}')"&gt;<span class="s1">🔁</span> Quiz erneut starten&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn outline" style="margin-left:0.5rem;" onclick="selectLesson('${mod.id}','${les.id}')"&gt;<span class="s2">←</span> Zur Lektion&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const q = les.questions[quizIndex];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;Quiz: ${les.title}&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="muted"&gt;${mod.title}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="question-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="pill"&gt;Frage ${quizIndex + 1} von ${les.questions.length}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p style="margin-top:0.6rem;"&gt;${escapeHtml(q.text)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="answers-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${q.answers.map((ans, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>let cls = "answer-btn";</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (quizSelected !== null) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (i === q.correctIndex) cls += " correct";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>else if (i === quizSelected) cls += " wrong";</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>return `&lt;button class="${cls}" onclick="selectQuizAnswer(${i})"&gt;${escapeHtml(ans)}&lt;/button&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="controls-row" style="margin-top:0.8rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn outline" onclick="selectLesson('${mod.id}','${les.id}')"&gt;<span class="s2">←</span> Zur Lektion&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn primary" onclick="nextQuizQuestion()" ${quizSelected === null ? "disabled" : ""}&gt;Weiter <span class="s2">→</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function selectQuizAnswer(index) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (quizSelected !== null) return; // nur einmal wählen</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const q = quizLesson.questions[quizIndex];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>quizSelected = index;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (index === q.correctIndex) quizScore++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderQuizView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function nextQuizQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const les = quizLesson;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (quizIndex + 1 &gt;= les.questions.length) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>quizFinished = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderQuizView();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>quizIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>quizSelected = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderQuizView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// IHK-Prüfung (global)</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function startExam() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const all = getAllQuestions();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (all.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>alert("Es sind noch keine Fragen vorhanden.");</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const count = Math.min(50, all.length);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examQuestions = shuffle(all).slice(0, count);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examIndex = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examSelected = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examScore = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examFinished = false;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examWrong = [];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderExamView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function renderExamView() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (examFinished) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const percent = examQuestions.length === 0 ? 0 : Math.round(examScore / examQuestions.length * 100);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const passed = percent &gt;= 50;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;h2&gt;IHK-Prüfung – Auswertung&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="exam-summary"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h3&gt;${passed ? "<span class="s1">🎉</span> Bestanden!" : "<span class="s1">❗</span> Nicht bestanden"}&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p&gt;Richtig: ${examScore} von ${examQuestions.length} Fragen (${percent}%).&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p class="muted" style="font-size:0.8rem;"&gt;Bestanden ab 50%.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="wrong-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${</p>
+<p class="p1"><span class="Apple-converted-space">              </span>examWrong.length === 0</p>
+<p class="p1"><span class="Apple-converted-space">                </span>? `&lt;p class="muted"&gt;Keine falschen Antworten – stark!&lt;/p&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">                </span>: examWrong.map(w =&gt; `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="wrong-item"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div class="tag"&gt;${escapeHtml(w.moduleTitle)} · ${escapeHtml(w.lessonTitle)}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;strong&gt;${escapeHtml(w.text)}&lt;/strong&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div&gt;Deine Antwort: &lt;span style="color:#b91c1c;"&gt;${escapeHtml(w.chosen)}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                      </span>&lt;div&gt;Richtig: &lt;span style="color:#15803d;"&gt;${escapeHtml(w.correct)}&lt;/span&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                  </span>`).join("")</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="controls-row" style="margin-top:1rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn primary" onclick="startExam()"&gt;<span class="s1">🔁</span> Prüfung erneut starten&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;button class="btn outline" onclick="showHome()"&gt;<span class="s2">←</span> Zur Übersicht&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const q = examQuestions[examIndex];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>app.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h2&gt;IHK-Prüfung&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="muted"&gt;Frage ${examIndex + 1} von ${examQuestions.length}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p class="muted" style="font-size:0.8rem;margin-bottom:0.4rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>Modul: ${escapeHtml(q.moduleTitle)} · Lektion: ${escapeHtml(q.lessonTitle)}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="question-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;p&gt;${escapeHtml(q.text)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="answers-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>${q.answers.map((ans, i) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">              </span>let cls = "answer-btn";</p>
+<p class="p1"><span class="Apple-converted-space">              </span>if (examSelected !== null) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (i === q.correctIndex) cls += " correct";</p>
+<p class="p1"><span class="Apple-converted-space">                </span>else if (i === examSelected) cls += " wrong";</p>
+<p class="p1"><span class="Apple-converted-space">              </span>}</p>
+<p class="p1"><span class="Apple-converted-space">              </span>return `&lt;button class="${cls}" onclick="selectExamAnswer(${i})"&gt;${escapeHtml(ans)}&lt;/button&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="controls-row" style="margin-top:0.8rem;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn outline" onclick="showHome()"&gt;<span class="s2">←</span> Abbrechen&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;button class="btn primary" onclick="nextExamQuestion()" ${examSelected === null ? "disabled" : ""}&gt;Weiter <span class="s2">→</span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function selectExamAnswer(index) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (examSelected !== null) return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const q = examQuestions[examIndex];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examSelected = index;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (index === q.correctIndex) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>examScore++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>examWrong.push({</p>
+<p class="p1"><span class="Apple-converted-space">        </span>moduleTitle: q.moduleTitle,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lessonTitle: q.lessonTitle,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>text: q.text,</p>
+<p class="p1"><span class="Apple-converted-space">        </span>chosen: q.answers[index],</p>
+<p class="p1"><span class="Apple-converted-space">        </span>correct: q.answers[q.correctIndex]</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderExamView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function nextExamQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (examIndex + 1 &gt;= examQuestions.length) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>examFinished = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>renderExamView();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examIndex++;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>examSelected = null;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>renderExamView();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Utils</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// -----------------------------</p>
+<p class="p1"><span class="Apple-converted-space">  </span>function shuffle(arr) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const copy = arr.slice();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>for (let i = copy.length - 1; i &gt; 0; i--) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const j = Math.floor(Math.random() * (i + 1));</p>
+<p class="p1"><span class="Apple-converted-space">      </span>[copy[i], copy[j]] = [copy[j], copy[i]];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return copy;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function escapeHtml(str) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>return String(str)</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.replace(/&amp;/g, "&amp;amp;")</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.replace(/&lt;/g, "&amp;lt;")</p>
+<p class="p1"><span class="Apple-converted-space">      </span>.replace(/&gt;/g, "&amp;gt;");</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Start</p>
+<p class="p1"><span class="Apple-converted-space">  </span>showHome();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
