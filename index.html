@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>ReFa Lernapp – Web</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f4f6;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    header {
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header h1 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    header nav {
+      display: flex;
+      gap: 0.5rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: #374151;
+      color: #f9fafb;
+    }
+    .btn.primary {
+      background: #2563eb;
+    }
+    .btn.outline {
+      background: transparent;
+      border: 1px solid #9ca3af;
+      color: #e5e7eb;
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      gap: 1rem;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 1rem;
+    }
+    @media (max-width: 800px) {
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+    .card h2 {
+      margin-top: 0;
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .card p {
+      margin: 0.2rem 0;
+      font-size: 0.9rem;
+      color: #4b5563;
+    }
+    .module-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .module-item {
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.6rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      background: #f9fafb;
+      border: 1px solid transparent;
+    }
+    .module-item:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .module-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .module-subtitle {
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: #e5e7eb;
+      color: #374151;
+      margin-top: 0.25rem;
+    }
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .lesson-item {
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.6rem;
+      border: 1px solid #e5e7eb;
+      cursor: pointer;
+      background: #f9fafb;
+    }
+    .lesson-item:hover {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+    }
+    .lesson-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .lesson-desc {
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 0.1rem;
+    }
+    .section-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+    .muted {
+      color: #6b7280;
+      font-size: 0.85rem;
+    }
+    .flashcard {
+      background: #111827;
+      color: #f9fafb;
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+    .flashcard small {
+      display: block;
+      font-size: 0.7rem;
+      color: #9ca3af;
+      margin-bottom: 0.4rem;
+    }
+    .flashcard-text {
+      font-size: 0.95rem;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .controls-row .btn {
+      flex: 1;
+      justify-content: center;
+    }
+    .input-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 0.4rem 0.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d1d5db;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    textarea {
+      min-height: 60px;
+    }
+    .question-box {
+      margin-top: 0.5rem;
+      background: #f9fafb;
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+    .answers-list {
+      margin-top: 0.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .answer-btn {
+      border-radius: 0.5rem;
+      border: 1px solid #d1d5db;
+      padding: 0.4rem 0.5rem;
+      font-size: 0.9rem;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+    }
+    .answer-btn.correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+    }
+    .answer-btn.wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.8rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0f172a;
+    }
+    .exam-summary {
+      margin-top: 1rem;
+      background: #f9fafb;
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+    .exam-summary h3 {
+      margin-top: 0;
+      margin-bottom: 0.3rem;
+    }
+    .exam-summary p {
+      margin: 0.2rem 0;
+    }
+    .wrong-list {
+      margin-top: 0.8rem;
+      max-height: 260px;
+      overflow-y: auto;
+      padding-right: 0.25rem;
+    }
+    .wrong-item {
+      padding: 0.4rem 0;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.85rem;
+    }
+    .wrong-item:last-child {
+      border-bottom: none;
+    }
+    .tag {
+      font-size: 0.7rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>ReFa Lernapp – Web</h1>
+  <nav>
+    <button class="btn outline" onclick="showHome()">🏠 Übersicht</button>
+    <button class="btn primary" onclick="startExam()">✅ IHK-Prüfung</button>
+  </nav>
+</header>
+
+<main>
+  <div id="app"></div>
+</main>
+
+<script>
+  // -----------------------------
+  // Datenmodell (Module, Lektionen, Karten, Fragen)
+  // -----------------------------
+  const modules = [
+    {
+      id: "m1",
+      title: "Berufs- & Mandantenkunde",
+      subtitle: "Rolle, Pflichten, Mandantenkontakt",
+      lessons: [
+        {
+          id: "m1_l1",
+          title: "Rolle der ReFa in der Kanzlei",
+          description: "Aufgaben, Stellung im Team, typische Tätigkeiten.",
+          cards: [
+            {
+              front: "Was ist die Hauptaufgabe einer Rechtsanwaltsfachangestellten?",
+              back: "Unterstützung des Rechtsanwalts bei organisatorischen, kaufmännischen und einfachen rechtlichen Tätigkeiten."
+            },
+            {
+              front: "Was bedeutet Verschwiegenheitspflicht?",
+              back: "Die Pflicht, alle mandatsbezogenen Informationen geheim zu halten – auch nach Beendigung des Arbeitsverhältnisses."
+            }
+          ],
+          questions: [
+            {
+              text: "Welche Aussage zur Verschwiegenheit ist richtig?",
+              answers: [
+                "Sie gilt nur gegenüber Dritten außerhalb der Kanzlei.",
+                "Sie gilt nur für Anwälte, nicht fürs Personal.",
+                "Sie gilt für das gesamte Kanzleiteam – auch nach Ende des Arbeitsverhältnisses.",
+                "Sie gilt nur für Fälle mit hohem Streitwert."
+              ],
+              correctIndex: 2
+            },
+            {
+              text: "Was gehört typischerweise NICHT zu den Aufgaben einer ReFa?",
+              answers: [
+                "Fristenkontrolle",
+                "Schriftverkehr mit Gerichten",
+                "Erstellung von Gebührenrechnungen",
+                "Eigenständige Rechtsberatung"
+              ],
+              correctIndex: 3
+            }
+          ]
+        },
+        {
+          id: "m1_l2",
+          title: "Mandantenkontakt & Kommunikation",
+          description: "Telefon, Empfang, Erstkontakt, Umgang mit Beschwerden.",
+          cards: [
+            {
+              front: "Ziel des ersten Mandantenkontakts?",
+              back: "Professioneller, vertrauensvoller Eindruck & Erfassung der wichtigsten Daten."
+            },
+            {
+              front: "Was ist bei Telefonnotizen wichtig?",
+              back: "Name, Datum, Anliegen, Aktenzeichen, Rückrufwunsch."
+            }
+          ],
+          questions: [
+            {
+              text: "Wie reagierst du korrekt bei einem verärgerten Mandanten?",
+              answers: [
+                "Unterbrechen & zurechtweisen.",
+                "Ruhe bewahren, ausreden lassen, Verständnis zeigen.",
+                "Gespräch sofort beenden.",
+                "Eine Gegenbeschwerde einreichen."
+              ],
+              correctIndex: 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "m2",
+      title: "Kostenrecht & RVG",
+      subtitle: "Gebühren, Gegenstandswert, Kostenerstattung",
+      lessons: [
+        {
+          id: "m2_l1",
+          title: "Grundlagen des RVG",
+          description: "Aufbau des RVG, Vergütungsvereinbarung, Gebühren.",
+          cards: [
+            {
+              front: "Was regelt das RVG?",
+              back: "Die gesetzlichen Gebühren der Rechtsanwälte."
+            },
+            {
+              front: "Was ist der Gegenstandswert?",
+              back: "Der wirtschaftliche Wert der Angelegenheit."
+            }
+          ],
+          questions: [
+            {
+              text: "Welche Aussage zum RVG ist richtig?",
+              answers: [
+                "Es gilt nur für Zivilrecht.",
+                "Es regelt die gesetzlichen Anwaltsgebühren.",
+                "Es ist nur eine Empfehlung.",
+                "Es gilt nur für Kanzleien über 10 Mitarbeitern."
+              ],
+              correctIndex: 1
+            }
+          ]
+        },
+        {
+          id: "m2_l2",
+          title: "Häufige Gebührenarten",
+          description: "Geschäftsgebühr, Verfahrensgebühr, Terminsgebühr",
+          cards: [
+            {
+              front: "Wann entsteht eine Geschäftsgebühr?",
+              back: "Bei außergerichtlicher Tätigkeit."
+            },
+            {
+              front: "Wann entsteht eine Verfahrensgebühr?",
+              back: "Bei Aufnahme des gerichtlichen Verfahrens."
+            }
+          ],
+          questions: [
+            {
+              text: "Welche Gebührenkombination ist typisch?",
+              answers: [
+                "Nur Geschäftsgebühr",
+                "Nur Verfahrensgebühr",
+                "Geschäftsgebühr, Verfahrensgebühr und Terminsgebühr",
+                "Nur Terminsgebühr"
+              ],
+              correctIndex: 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "m3",
+      title: "Zivilprozess & Mahnverfahren",
+      subtitle: "Klage, Mahnverfahren, Vollstreckung",
+      lessons: [
+        {
+          id: "m3_l1",
+          title: "Klageeinreichung",
+          description: "Parteiangaben, Zuständigkeit, Formvorschriften.",
+          cards: [
+            {
+              front: "Welche Mindestangaben muss eine Klageschrift enthalten?",
+              back: "Parteien, Antrag, Sachverhalt, Beweismittel, Unterschrift."
+            }
+          ],
+          questions: [
+            {
+              text: "Was ist zwingend notwendig für eine Klageschrift?",
+              answers: [
+                "Kontodaten des Beklagten",
+                "Ein bestimmter Antrag",
+                "Private Telefonnummer",
+                "Geburtsdatum des Anwalts"
+              ],
+              correctIndex: 1
+            }
+          ]
+        },
+        {
+          id: "m3_l2",
+          title: "Mahnverfahren",
+          description: "Ablauf: Mahnbescheid → Vollstreckung.",
+          cards: [
+            {
+              front: "Wann ist das Mahnverfahren sinnvoll?",
+              back: "Bei unstreitigen Geldforderungen."
+            }
+          ],
+          questions: [
+            {
+              text: "Wer erlässt den Mahnbescheid?",
+              answers: [
+                "Staatsanwaltschaft",
+                "Mahngericht",
+                "Landgericht",
+                "Gerichtsvollzieher"
+              ],
+              correctIndex: 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: "m4",
+      title: "Wirtschafts- & Sozialkunde",
+      subtitle: "Wirtschaft, Arbeitsrecht, Gesellschaft",
+      lessons: [
+        {
+          id: "m4_l1",
+          title: "Grundlagen Wirtschaft",
+          description: "Markt, Netto, Mindestlohn.",
+          cards: [
+            {
+              front: "Was ist ein Markt?",
+              back: "Zusammentreffen von Angebot und Nachfrage."
+            }
+          ],
+          questions: [
+            {
+              text: "Der Mindestlohn ist:",
+              answers: [
+                "eine Empfehlung",
+                "gesetzlich festgelegt",
+                "frei verhandelbar",
+                "nur für Praktikanten"
+              ],
+              correctIndex: 1
+            }
+          ]
+        },
+        {
+          id: "m4_l2",
+          title: "Arbeitsrecht",
+          description: "Kündigung & Tarifvertrag.",
+          cards: [
+            {
+              front: "Was ist eine Kündigungsfrist?",
+              back: "Zeitraum zwischen Kündigung und Beendigungsdatum."
+            }
+          ],
+          questions: [
+            {
+              text: "Wer schließt Tarifverträge ab?",
+              answers: [
+                "Arbeitnehmer & Arbeitgeber",
+                "Gewerkschaften & Arbeitgeberverbände",
+                "Finanzamt & Arbeitnehmer",
+                "IHK & Gerichte"
+              ],
+              correctIndex: 1
+            }
+          ]
+        },
+        {
+          id: "m4_l3",
+          title: "Politik",
+          description: "Demokratie & Gewaltenteilung.",
+          cards: [
+            {
+              front: "Was bedeutet Gewaltenteilung?",
+              back: "Legislative, Exekutive, Judikative."
+            }
+          ],
+          questions: [
+            {
+              text: "Welche Gewalt ist für Rechtsprechung zuständig?",
+              answers: [
+                "Legislative",
+                "Judikative",
+                "Exekutive",
+                "Monetative"
+              ],
+              correctIndex: 1
+            }
+          ]
+        }
+      ]
+    }
+  ];
+
+  function getAllQuestions() {
+    const result = [];
+    for (const mod of modules) {
+      for (const les of mod.lessons) {
+        for (const q of les.questions) {
+          result.push({ ...q, moduleTitle: mod.title, lessonTitle: les.title });
+        }
+      }
+    }
+    return result;
+  }
+
+  // -----------------------------
+  // State
+  // -----------------------------
+  let currentModuleId = null;
+  let currentLessonId = null;
+
+  // Flashcards
+  let flashcardIndex = 0;
+  let flashcardShowBack = false;
+  let flashcardLesson = null;
+  let flashcardCards = [];
+
+  // Quiz
+  let quizLesson = null;
+  let quizIndex = 0;
+  let quizSelected = null;
+  let quizScore = 0;
+  let quizFinished = false;
+
+  // Exam
+  let examQuestions = [];
+  let examIndex = 0;
+  let examSelected = null;
+  let examScore = 0;
+  let examFinished = false;
+  let examWrong = [];
+
+  // -----------------------------
+  // Rendering Helpers
+  // -----------------------------
+  const app = document.getElementById("app");
+
+  function showHome() {
+    currentModuleId = null;
+    currentLessonId = null;
+    app.innerHTML = `
+      <div class="layout">
+        <div class="card">
+          <h2>Module</h2>
+          <p class="muted">Wähle ein Modul, um mit dem Lernen zu beginnen.</p>
+          <div class="module-list">
+            ${modules.map(m => `
+              <div class="module-item" onclick="selectModule('${m.id}')">
+                <div class="module-title">${m.title}</div>
+                <div class="module-subtitle">${m.subtitle}</div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="card">
+          <h2>IHK-Prüfungssimulation</h2>
+          <p class="muted">
+            Starte eine Prüfung mit zufälligen Fragen aus allen Modulen.
+          </p>
+          <button class="btn primary" onclick="startExam()">✅ Prüfung starten</button>
+          <p class="muted" style="margin-top:0.5rem;font-size:0.8rem;">
+            Aktuell sind ${getAllQuestions().length} Fragen hinterlegt.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  function selectModule(id) {
+    currentModuleId = id;
+    const mod = modules.find(m => m.id === id);
+    currentLessonId = null;
+    if (!mod) return;
+    app.innerHTML = `
+      <div class="layout">
+        <div class="card">
+          <h2>${mod.title}</h2>
+          <p class="muted">${mod.subtitle}</p>
+          <div class="lesson-list">
+            ${mod.lessons.map(les => `
+              <div class="lesson-item" onclick="selectLesson('${mod.id}','${les.id}')">
+                <div class="lesson-title">${les.title}</div>
+                <div class="lesson-desc">${les.description}</div>
+              </div>
+            `).join("")}
+          </div>
+          <button class="btn outline" style="margin-top:0.6rem;" onclick="showHome()">← Zur Übersicht</button>
+        </div>
+        <div class="card">
+          <h2>Lektion wählen</h2>
+          <p class="muted">Wähle links eine Lektion, um Details, Lernkarten und Quiz zu sehen.</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function selectLesson(moduleId, lessonId) {
+    currentModuleId = moduleId;
+    currentLessonId = lessonId;
+    const mod = modules.find(m => m.id === moduleId);
+    if (!mod) return;
+    const les = mod.lessons.find(l => l.id === lessonId);
+    if (!les) return;
+
+    app.innerHTML = `
+      <div class="layout">
+        <div class="card">
+          <h2>${mod.title}</h2>
+          <p class="muted">${mod.subtitle}</p>
+          <div class="lesson-list">
+            ${mod.lessons.map(l => `
+              <div class="lesson-item" onclick="selectLesson('${mod.id}','${l.id}')">
+                <div class="lesson-title">${l.title}</div>
+                <div class="lesson-desc">${l.description}</div>
+              </div>
+            `).join("")}
+          </div>
+          <button class="btn outline" style="margin-top:0.6rem;" onclick="showHome()">← Zur Übersicht</button>
+        </div>
+        <div class="card">
+          <h2>${les.title}</h2>
+          <p>${les.description}</p>
+          <div style="margin-top:0.8rem;display:flex;flex-direction:column;gap:0.5rem;">
+            <button class="btn primary" onclick="startFlashcards('${moduleId}','${lessonId}')">📚 Lernkarten</button>
+            <button class="btn outline" onclick="startQuiz('${moduleId}','${lessonId}')">❓ Quiz</button>
+          </div>
+          <p class="muted" style="margin-top:0.8rem;font-size:0.8rem;">
+            Karten: ${les.cards.length} · Fragen: ${les.questions.length}
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  // -----------------------------
+  // Flashcards
+  // -----------------------------
+  function loadCustomCardsForLesson(lessonId) {
+    const key = "refa_flashcards_" + lessonId;
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return [];
+      return parsed;
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCustomCardsForLesson(lessonId, cards) {
+    const key = "refa_flashcards_" + lessonId;
+    localStorage.setItem(key, JSON.stringify(cards));
+  }
+
+  function startFlashcards(moduleId, lessonId) {
+    const mod = modules.find(m => m.id === moduleId);
+    if (!mod) return;
+    const les = mod.lessons.find(l => l.id === lessonId);
+    if (!les) return;
+    flashcardLesson = les;
+
+    const custom = loadCustomCardsForLesson(lessonId);
+    flashcardCards = les.cards.concat(custom);
+    flashcardIndex = 0;
+    flashcardShowBack = false;
+
+    renderFlashcardsView();
+  }
+
+  function renderFlashcardsView() {
+    const mod = modules.find(m => m.lessons.includes(flashcardLesson));
+    const les = flashcardLesson;
+    if (!les) return;
+
+    const total = flashcardCards.length;
+    const currentCard = total > 0 ? flashcardCards[flashcardIndex] : null;
+
+    app.innerHTML = `
+      <div class="layout">
+        <div class="card">
+          <h2>${mod ? mod.title : "Lernkarten"}</h2>
+          <p class="muted">${les.title}</p>
+          <p class="muted" style="margin-top:0.5rem;font-size:0.8rem;">
+            ${total} Karten insgesamt (inkl. eigener Karten).
+          </p>
+          <button class="btn outline" style="margin-top:0.6rem;" onclick="selectLesson('${mod.id}','${les.id}')">← Zur Lektion</button>
+        </div>
+        <div class="card">
+          <div class="section-title">Lernkarten</div>
+          ${
+            total === 0
+              ? `<p class="muted">Noch keine Karten vorhanden. Erstelle unten eigene Karten.</p>`
+              : `
+              <div class="muted" style="margin-bottom:0.25rem;font-size:0.8rem;">
+                Karte ${flashcardIndex + 1} von ${total}
+              </div>
+              <div class="flashcard" onclick="toggleFlashcard()">
+                <div>
+                  <small>${flashcardShowBack ? "Rückseite" : "Vorderseite"}</small>
+                  <div class="flashcard-text">
+                    ${flashcardShowBack ? escapeHtml(currentCard.back) : escapeHtml(currentCard.front)}
+                  </div>
+                </div>
+              </div>
+              <div class="controls-row">
+                <button class="btn outline" onclick="prevFlashcard()" ${flashcardIndex === 0 ? "disabled" : ""}>← Zurück</button>
+                <button class="btn outline" onclick="nextFlashcard()" ${flashcardIndex + 1 >= total ? "disabled" : ""}>Weiter →</button>
+              </div>
+              `
+          }
+          <hr style="margin:1rem 0;border:none;border-top:1px solid #e5e7eb;">
+          <div class="section-title">Eigene Karte hinzufügen</div>
+          <div class="input-row">
+            <label for="newFront">Vorderseite</label>
+            <textarea id="newFront" placeholder="z.B. Definition, Paragraph, Stichpunkte..."></textarea>
+          </div>
+          <div class="input-row">
+            <label for="newBack">Rückseite</label>
+            <textarea id="newBack" placeholder="Antwort / Erklärung..."></textarea>
+          </div>
+          <button class="btn primary" onclick="addCustomFlashcard()">💾 Karte speichern</button>
+          <p class="muted" style="margin-top:0.4rem;font-size:0.75rem;">
+            Eigene Karten werden im Browser (localStorage) gespeichert und stehen beim nächsten Öffnen wieder zur Verfügung.
+          </p>
+        </div>
+      </div>
+    `;
+  }
+
+  function toggleFlashcard() {
+    flashcardShowBack = !flashcardShowBack;
+    renderFlashcardsView();
+  }
+
+  function prevFlashcard() {
+    if (flashcardIndex > 0) {
+      flashcardIndex--;
+      flashcardShowBack = false;
+      renderFlashcardsView();
+    }
+  }
+
+  function nextFlashcard() {
+    if (flashcardIndex + 1 < flashcardCards.length) {
+      flashcardIndex++;
+      flashcardShowBack = false;
+      renderFlashcardsView();
+    }
+  }
+
+  function addCustomFlashcard() {
+    const front = document.getElementById("newFront").value.trim();
+    const back = document.getElementById("newBack").value.trim();
+    if (!front || !back) {
+      alert("Bitte Vorder- und Rückseite ausfüllen.");
+      return;
+    }
+    const les = flashcardLesson;
+    const custom = loadCustomCardsForLesson(les.id);
+    custom.push({ front, back });
+    saveCustomCardsForLesson(les.id, custom);
+
+    flashcardCards = les.cards.concat(custom);
+    flashcardIndex = flashcardCards.length - 1;
+    flashcardShowBack = false;
+
+    document.getElementById("newFront").value = "";
+    document.getElementById("newBack").value = "";
+    renderFlashcardsView();
+  }
+
+  // -----------------------------
+  // Quiz (pro Lektion)
+  // -----------------------------
+  function startQuiz(moduleId, lessonId) {
+    const mod = modules.find(m => m.id === moduleId);
+    if (!mod) return;
+    const les = mod.lessons.find(l => l.id === lessonId);
+    if (!les) return;
+    quizLesson = les;
+    quizIndex = 0;
+    quizSelected = null;
+    quizScore = 0;
+    quizFinished = false;
+    renderQuizView();
+  }
+
+  function renderQuizView() {
+    const mod = modules.find(m => m.lessons.includes(quizLesson));
+    const les = quizLesson;
+    if (!les) return;
+
+    if (les.questions.length === 0) {
+      app.innerHTML = `
+        <div class="card">
+          <h2>Quiz</h2>
+          <p class="muted">Für diese Lektion sind noch keine Fragen hinterlegt.</p>
+          <button class="btn outline" onclick="selectLesson('${mod.id}','${les.id}')">← Zur Lektion</button>
+        </div>
+      `;
+      return;
+    }
+    if (quizFinished) {
+      app.innerHTML = `
+        <div class="card">
+          <h2>Quiz – Auswertung</h2>
+          <p>Du hast ${quizScore} von ${les.questions.length} Fragen richtig beantwortet.</p>
+          <button class="btn primary" onclick="startQuiz('${mod.id}','${les.id}')">🔁 Quiz erneut starten</button>
+          <button class="btn outline" style="margin-left:0.5rem;" onclick="selectLesson('${mod.id}','${les.id}')">← Zur Lektion</button>
+        </div>
+      `;
+      return;
+    }
+
+    const q = les.questions[quizIndex];
+
+    app.innerHTML = `
+      <div class="card">
+        <h2>Quiz: ${les.title}</h2>
+        <p class="muted">${mod.title}</p>
+        <div class="question-box">
+          <div class="pill">Frage ${quizIndex + 1} von ${les.questions.length}</div>
+          <p style="margin-top:0.6rem;">${escapeHtml(q.text)}</p>
+          <div class="answers-list">
+            ${q.answers.map((ans, i) => {
+              let cls = "answer-btn";
+              if (quizSelected !== null) {
+                if (i === q.correctIndex) cls += " correct";
+                else if (i === quizSelected) cls += " wrong";
+              }
+              return `<button class="${cls}" onclick="selectQuizAnswer(${i})">${escapeHtml(ans)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="controls-row" style="margin-top:0.8rem;">
+          <button class="btn outline" onclick="selectLesson('${mod.id}','${les.id}')">← Zur Lektion</button>
+          <button class="btn primary" onclick="nextQuizQuestion()" ${quizSelected === null ? "disabled" : ""}>Weiter →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function selectQuizAnswer(index) {
+    if (quizSelected !== null) return; // nur einmal wählen
+    const q = quizLesson.questions[quizIndex];
+    quizSelected = index;
+    if (index === q.correctIndex) quizScore++;
+    renderQuizView();
+  }
+
+  function nextQuizQuestion() {
+    const les = quizLesson;
+    if (quizIndex + 1 >= les.questions.length) {
+      quizFinished = true;
+      renderQuizView();
+      return;
+    }
+    quizIndex++;
+    quizSelected = null;
+    renderQuizView();
+  }
+
+  // -----------------------------
+  // IHK-Prüfung (global)
+  // -----------------------------
+  function startExam() {
+    const all = getAllQuestions();
+    if (all.length === 0) {
+      alert("Es sind noch keine Fragen vorhanden.");
+      return;
+    }
+    const count = Math.min(50, all.length);
+    examQuestions = shuffle(all).slice(0, count);
+    examIndex = 0;
+    examSelected = null;
+    examScore = 0;
+    examFinished = false;
+    examWrong = [];
+    renderExamView();
+  }
+
+  function renderExamView() {
+    if (examFinished) {
+      const percent = examQuestions.length === 0 ? 0 : Math.round(examScore / examQuestions.length * 100);
+      const passed = percent >= 50;
+      app.innerHTML = `
+        <div class="card">
+          <h2>IHK-Prüfung – Auswertung</h2>
+          <div class="exam-summary">
+            <h3>${passed ? "🎉 Bestanden!" : "❗ Nicht bestanden"}</h3>
+            <p>Richtig: ${examScore} von ${examQuestions.length} Fragen (${percent}%).</p>
+            <p class="muted" style="font-size:0.8rem;">Bestanden ab 50%.</p>
+          </div>
+          <div class="wrong-list">
+            ${
+              examWrong.length === 0
+                ? `<p class="muted">Keine falschen Antworten – stark!</p>`
+                : examWrong.map(w => `
+                    <div class="wrong-item">
+                      <div class="tag">${escapeHtml(w.moduleTitle)} · ${escapeHtml(w.lessonTitle)}</div>
+                      <strong>${escapeHtml(w.text)}</strong>
+                      <div>Deine Antwort: <span style="color:#b91c1c;">${escapeHtml(w.chosen)}</span></div>
+                      <div>Richtig: <span style="color:#15803d;">${escapeHtml(w.correct)}</span></div>
+                    </div>
+                  `).join("")
+            }
+          </div>
+          <div class="controls-row" style="margin-top:1rem;">
+            <button class="btn primary" onclick="startExam()">🔁 Prüfung erneut starten</button>
+            <button class="btn outline" onclick="showHome()">← Zur Übersicht</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    const q = examQuestions[examIndex];
+    app.innerHTML = `
+      <div class="card">
+        <h2>IHK-Prüfung</h2>
+        <p class="muted">Frage ${examIndex + 1} von ${examQuestions.length}</p>
+        <p class="muted" style="font-size:0.8rem;margin-bottom:0.4rem;">
+          Modul: ${escapeHtml(q.moduleTitle)} · Lektion: ${escapeHtml(q.lessonTitle)}
+        </p>
+        <div class="question-box">
+          <p>${escapeHtml(q.text)}</p>
+          <div class="answers-list">
+            ${q.answers.map((ans, i) => {
+              let cls = "answer-btn";
+              if (examSelected !== null) {
+                if (i === q.correctIndex) cls += " correct";
+                else if (i === examSelected) cls += " wrong";
+              }
+              return `<button class="${cls}" onclick="selectExamAnswer(${i})">${escapeHtml(ans)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="controls-row" style="margin-top:0.8rem;">
+          <button class="btn outline" onclick="showHome()">← Abbrechen</button>
+          <button class="btn primary" onclick="nextExamQuestion()" ${examSelected === null ? "disabled" : ""}>Weiter →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  function selectExamAnswer(index) {
+    if (examSelected !== null) return;
+    const q = examQuestions[examIndex];
+    examSelected = index;
+    if (index === q.correctIndex) {
+      examScore++;
+    } else {
+      examWrong.push({
+        moduleTitle: q.moduleTitle,
+        lessonTitle: q.lessonTitle,
+        text: q.text,
+        chosen: q.answers[index],
+        correct: q.answers[q.correctIndex]
+      });
+    }
+    renderExamView();
+  }
+
+  function nextExamQuestion() {
+    if (examIndex + 1 >= examQuestions.length) {
+      examFinished = true;
+      renderExamView();
+      return;
+    }
+    examIndex++;
+    examSelected = null;
+    renderExamView();
+  }
+
+  // -----------------------------
+  // Utils
+  // -----------------------------
+  function shuffle(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
+
+  // Start
+  showHome();
+</script>
+</body>
+</html>
